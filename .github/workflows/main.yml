@@ -1,0 +1,15 @@
+name: Project-CI
+on: [push]
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Environment
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jdk python3
+      - name: Run Automation
+        run: |
+          javac Engine.java
+          python3 automator.py
